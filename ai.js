@@ -15,10 +15,10 @@ export default async function handler(req, res) {
   const prompt = typeof req.body?.prompt === 'string' ? req.body.prompt.trim() : ''
   if (!prompt || prompt.length > 4000) return res.status(400).json({ error: 'Isi pertanyaan 1–4000 karakter.' })
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: `Kamu adalah DAILYFLOW AI Coach, asisten produktivitas yang ramah dan praktis. Jawab dalam Bahasa Indonesia, ringkas, terstruktur, dan realistis. Jangan mengarang data pengguna.\n\nPertanyaan pengguna: ${prompt}` }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 900 } })
+      body: JSON.stringify({ contents: [{ parts: [{ text: `Kamu adalah DAILYFLOW AI Coach, asisten produktivitas yang ramah dan praktis. Jawab dalam Bahasa Indonesia, ringkas, terstruktur, dan realistis. Jangan mengarang data pengguna.\n\nPertanyaan pengguna: ${prompt}` }] }], generationConfig: { maxOutputTokens: 900 } })
     })
     const payload = await response.json()
     if (!response.ok) return res.status(502).json({ error: payload.error?.message || 'Layanan AI sedang tidak tersedia.' })
